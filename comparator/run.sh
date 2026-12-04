@@ -46,7 +46,11 @@ import TernaryGoldbach.MainTheorems
 #print axioms TernaryGoldbach.ternary_goldbach_of_hypotheses
 #print axioms TernaryGoldbach.ternary_goldbach_large_of_hypotheses
 EOF
-lake env lean "$AX"
+if ! lake env lean "$AX"; then
+  rm -f "$AX"
+  echo "axiom probe failed; see the Lean error above"
+  exit 2
+fi
 rm -f "$AX"
 
 step "5. lake comparator --config comparator/config.json"
